@@ -29,7 +29,7 @@ void	tearDown(void)
 void	test_ft_putchar_fd(void)
 {
 	int		fd;
-	char	expected_buffer[] = {'a'};
+	char	expected_buffer[] = "a";
 	char	*testing_buffer;
 	size_t	res_read;
 
