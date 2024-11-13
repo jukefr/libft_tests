@@ -47,11 +47,11 @@ unity: unity.c
 	rm -f $(@:.test.c=.out)
 
 clean:
-	rm -f $(OBJS)
+	rm -f unity.o
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f libunity.a
 
 re: fclean all
 
-.PHONY: all clean fclean re test-lib test lint
+.PHONY: all unity clean fclean re
