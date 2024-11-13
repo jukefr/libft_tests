@@ -37,20 +37,20 @@ SRCS := \
 all: $(SRCS)
 
 unity: unity.c
-	cc -Wall -Wextra -Werror -c -o unity.o unity.c -D UNITY_OUTPUT_COLOR
-	ar -r -c -s libunity.a unity.o
+	@cc -Wall -Wextra -Werror -c -o unity.o unity.c -D UNITY_OUTPUT_COLOR
+	@ar -r -c -s libunity.a unity.o
 
 %.test.c: unity
-	cc -Wall -Wextra -Werror $@ -g3 -L. -lunity -lbsd -o $(@:.test.c=).out
-	# ./$(@:.test.c=.out)
-	valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
-	rm -f $(@:.test.c=.out)
+	@cc -Wall -Wextra -Werror $@ -g3 -L. -lunity -lbsd -o $(@:.test.c=).out
+	@valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
+	@rm -f $(@:.test.c=.out)
+	@rm -f testing
 
 clean:
-	rm -f unity.o
+	@rm -f unity.o
 
 fclean: clean
-	rm -f libunity.a
+	@rm -f libunity.a
 
 re: fclean all
 
