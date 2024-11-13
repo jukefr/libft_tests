@@ -1,5 +1,8 @@
 # libft_tests
 
+## dependencies
+this project requires you to have `valgrind` installed
+
 ## usage
 
 ```shell
