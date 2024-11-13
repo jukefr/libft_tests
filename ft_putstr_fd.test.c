@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:58:49 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 16:56:18 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/13 18:19:44 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	tearDown(void)
 void	test_ft_putstr_fd(void)
 {
 	int		fd;
-	char	expected_buffer[] = {'a', 'b', 'c'};
+	char	expected_buffer[] = "abc";
 	char	*testing_buffer;
 	size_t	res_read;
 
