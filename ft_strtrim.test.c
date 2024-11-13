@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:45:14 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 12:37:38 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/13 23:48:21 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,6 @@ void	test_ft_strtrim_only_trim(void)
 	TEST_ASSERT_EQUAL_STRING("", res);
 	free(res);
 }
-
 
 void	test_ft_strtrim_empty_string(void)
 {
