@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:56:55 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 12:36:33 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/13 15:42:24 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,26 @@ void	tearDown(void)
 
 void	test_ft_itoa(void)
 {
+	char	*res;
+
+	res = ft_itoa(INT_MAX);
+	TEST_ASSERT_EQUAL_STRING("2147483647", res);
+	free(res);
+	res = ft_itoa(INT_MIN);
+	TEST_ASSERT_EQUAL_STRING("-2147483648", res);
+	free(res);
+	res = ft_itoa(0);
+	TEST_ASSERT_EQUAL_STRING("0", res);
+	free(res);
+	res = ft_itoa(1);
+	TEST_ASSERT_EQUAL_STRING("1", res);
+	free(res);
+	res = ft_itoa(-1);
+	TEST_ASSERT_EQUAL_STRING("-1", res);
+	free(res);
+	res = ft_itoa(12345);
+	TEST_ASSERT_EQUAL_STRING("12345", res);
+	free(res);
 }
 
 int	main(void)
