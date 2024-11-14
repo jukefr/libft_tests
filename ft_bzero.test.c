@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 22:45:05 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 12:36:08 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 01:03:13 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	tearDown(void)
 	free(testing_area);
 }
 
-void	test_ft_bzero(void)
+void	test_base(void)
 {
 	bzero(expected_area, 20);
 	ft_bzero(testing_area, 20);
@@ -43,6 +43,6 @@ void	test_ft_bzero(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_bzero);
+	RUN_TEST(test_base);
 	return (UNITY_END());
 }

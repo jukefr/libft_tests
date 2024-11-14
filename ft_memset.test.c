@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 20:35:28 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 12:36:46 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 01:05:18 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,18 +39,26 @@ void	reset(void)
 	bzero(expected_area, 20);
 }
 
-void	test_ft_memset(void)
+void	test_base_case(void)
 {
 	// Base Test
 	reset();
 	memset(expected_area, 123, 20);
 	ft_memset(testing_area, 123, 20);
 	TEST_ASSERT_EQUAL_MEMORY(expected_area, testing_area, 20);
+}
+
+void	test_size_zero(void)
+{
 	// Size 0 Test
 	reset();
 	memset(expected_area, 123, (0));
 	ft_memset(testing_area, 123, 0);
 	TEST_ASSERT_EQUAL_MEMORY(expected_area, testing_area, 20);
+}
+
+void	test_value_bigger_than_uint8(void)
+{
 	// Value Bigger Than uint8 Test
 	reset();
 	memset(expected_area, 1312, 20);
@@ -61,6 +69,9 @@ void	test_ft_memset(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_memset);
+	RUN_TEST(test_base_case);
+	RUN_TEST(test_size_zero);
+	RUN_TEST(test_value_bigger_than_uint8);
 	return (UNITY_END());
 }
+

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 20:29:52 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 12:36:22 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 01:08:28 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,15 @@ void	tearDown(void)
 {
 }
 
-void	test_ft_isdigit(void)
+void	test_digit_char(void)
 {
 	TEST_ASSERT(ft_isdigit('0'));
 	TEST_ASSERT(ft_isdigit('5'));
 	TEST_ASSERT(ft_isdigit('9'));
+}
+
+void	test_non_digit_char(void)
+{
 	TEST_ASSERT_FALSE(ft_isdigit('a'));
 	TEST_ASSERT_FALSE(ft_isdigit('A'));
 	TEST_ASSERT_FALSE(ft_isdigit('z'));
@@ -39,6 +43,8 @@ void	test_ft_isdigit(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_isdigit);
+	RUN_TEST(test_digit_char);
+	RUN_TEST(test_non_digit_char);
 	return (UNITY_END());
 }
+

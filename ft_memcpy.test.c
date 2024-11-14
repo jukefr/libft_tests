@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 22:42:10 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 12:36:41 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 01:03:14 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	tearDown(void)
 	free(testing_area);
 }
 
-void	test_ft_bzero(void)
+void	test_base(void)
 {
 	memcpy(expected_area, testing_string, 20);
 	ft_memcpy(testing_area, testing_string, 20);
@@ -44,6 +44,6 @@ void	test_ft_bzero(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_bzero);
+	RUN_TEST(test_base);
 	return (UNITY_END());
 }
