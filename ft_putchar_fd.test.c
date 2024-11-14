@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:58:00 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 16:45:25 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:28:14 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	tearDown(void)
 {
 }
 
-void	test_ft_putchar_fd(void)
+void	test_with_single_character(void)
 {
 	int		fd;
 	char	expected_buffer[] = "a";
@@ -48,6 +48,7 @@ void	test_ft_putchar_fd(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_putchar_fd);
+	RUN_TEST(test_with_single_character);
 	return (UNITY_END());
 }
+

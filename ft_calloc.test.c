@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 22:39:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 12:36:11 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:40:12 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,29 +33,50 @@ void	reset(void)
 	free(testing_area);
 }
 
-void	test_ft_calloc(void)
+void	test_with_normal_size(void)
 {
-	// Base Test
+	void	*expected_area;
+	void	*testing_area;
+
 	reset();
 	expected_area = calloc(15, sizeof(int));
 	testing_area = ft_calloc(15, sizeof(int));
 	TEST_ASSERT_EQUAL_MEMORY(expected_area, testing_area, 15 * sizeof(int));
-	// Size 0
+	free(expected_area);
+	free(testing_area);
+}
+
+void	test_with_zero_size(void)
+{
+	void	*expected_area;
+	void	*testing_area;
+
 	reset();
 	expected_area = calloc(15, 0);
 	testing_area = ft_calloc(15, 0);
-	// Overflow Size
+	free(expected_area);
+	free(testing_area);
+}
+
+void	test_with_overflow_size(void)
+{
+	void	*expected_area;
+	void	*testing_area;
+
 	reset();
 	expected_area = calloc(SIZE_MAX + 123, sizeof(int));
 	testing_area = ft_calloc(SIZE_MAX + 123, sizeof(int));
-	TEST_ASSERT_EQUAL_MEMORY(expected_area, testing_area, (SIZE_MAX + 123)
-		* sizeof(int));
-	reset();
+	TEST_ASSERT_EQUAL_MEMORY(expected_area, testing_area, (SIZE_MAX + 123) * sizeof(int));
+	free(expected_area);
+	free(testing_area);
 }
 
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_calloc);
+	RUN_TEST(test_with_normal_size);
+	RUN_TEST(test_with_zero_size);
+	RUN_TEST(test_with_overflow_size);
 	return (UNITY_END());
 }
+

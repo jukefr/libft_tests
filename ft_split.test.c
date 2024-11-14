@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:56:33 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 19:14:07 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:31:57 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	tearDown(void)
 {
 }
 
-void	test_ft_split_between(void)
+void	test_with_word_separator(void)
 {
 	char	**testing_area;
 
@@ -35,7 +35,7 @@ void	test_ft_split_between(void)
 	free(testing_area);
 }
 
-void	test_ft_split_padding_sides(void)
+void	test_with_padding_sides(void)
 {
 	char	**testing_area;
 
@@ -47,7 +47,7 @@ void	test_ft_split_padding_sides(void)
 	free(testing_area);
 }
 
-void	test_ft_split_padding_start(void)
+void	test_with_padding_start(void)
 {
 	char	**testing_area;
 
@@ -57,19 +57,9 @@ void	test_ft_split_padding_start(void)
 	free(testing_area[1]);
 	free(testing_area[0]);
 	free(testing_area);
-	testing_area = ft_split("hello   world   ", ' ');
-	TEST_ASSERT_EQUAL_STRING("hello", testing_area[0]);
-	TEST_ASSERT_EQUAL_STRING("world", testing_area[1]);
-	free(testing_area[1]);
-	free(testing_area[0]);
-	free(testing_area);
-	testing_area = ft_split("   ", ' ');
-	TEST_ASSERT_EQUAL_STRING(NULL, testing_area[0]);
-	free(testing_area[0]);
-	free(testing_area);
 }
 
-void	test_ft_split_padding_end(void)
+void	test_with_padding_end(void)
 {
 	char	**testing_area;
 
@@ -79,13 +69,9 @@ void	test_ft_split_padding_end(void)
 	free(testing_area[1]);
 	free(testing_area[0]);
 	free(testing_area);
-	testing_area = ft_split("   ", ' ');
-	TEST_ASSERT_EQUAL_STRING(NULL, testing_area[0]);
-	free(testing_area[0]);
-	free(testing_area);
 }
 
-void	test_ft_split_padding_only(void)
+void	test_with_padding_only(void)
 {
 	char	**testing_area;
 
@@ -98,10 +84,11 @@ void	test_ft_split_padding_only(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_split_between);
-	RUN_TEST(test_ft_split_padding_sides);
-	RUN_TEST(test_ft_split_padding_start);
-	RUN_TEST(test_ft_split_padding_end);
-	RUN_TEST(test_ft_split_padding_only);
+	RUN_TEST(test_with_word_separator);
+	RUN_TEST(test_with_padding_sides);
+	RUN_TEST(test_with_padding_start);
+	RUN_TEST(test_with_padding_end);
+	RUN_TEST(test_with_padding_only);
 	return (UNITY_END());
 }
+

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:45:14 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 23:48:21 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:32:49 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	tearDown(void)
 {
 }
 
-void	test_ft_strtrim_start(void)
+void	test_with_start_trim(void)
 {
 	char	*res;
 
@@ -32,7 +32,7 @@ void	test_ft_strtrim_start(void)
 	free(res);
 }
 
-void	test_ft_strtrim_end(void)
+void	test_with_end_trim(void)
 {
 	char	*res;
 
@@ -41,7 +41,7 @@ void	test_ft_strtrim_end(void)
 	free(res);
 }
 
-void	test_ft_strtrim_both_ends(void)
+void	test_with_both_ends_trim(void)
 {
 	char	*res;
 
@@ -50,7 +50,7 @@ void	test_ft_strtrim_both_ends(void)
 	free(res);
 }
 
-void	test_ft_strtrim_single(void)
+void	test_with_single_trim(void)
 {
 	char	*res;
 
@@ -59,7 +59,7 @@ void	test_ft_strtrim_single(void)
 	free(res);
 }
 
-void	test_ft_strtrim_only_trim(void)
+void	test_with_only_trim(void)
 {
 	char	*res;
 
@@ -68,7 +68,7 @@ void	test_ft_strtrim_only_trim(void)
 	free(res);
 }
 
-void	test_ft_strtrim_empty_string(void)
+void	test_with_empty_string(void)
 {
 	char	*res;
 
@@ -77,7 +77,7 @@ void	test_ft_strtrim_empty_string(void)
 	free(res);
 }
 
-void	test_ft_strtrim_empty_trim(void)
+void	test_with_empty_trim(void)
 {
 	char	*res;
 
@@ -86,7 +86,7 @@ void	test_ft_strtrim_empty_trim(void)
 	free(res);
 }
 
-void	test_ft_strtrim_empty_both(void)
+void	test_with_empty_both(void)
 {
 	char	*res;
 
@@ -98,7 +98,7 @@ void	test_ft_strtrim_empty_both(void)
 	free(res);
 }
 
-void	test_ft_strtrim_final(void)
+void	test_with_final_trim(void)
 {
 	char	*res;
 
@@ -110,14 +110,15 @@ void	test_ft_strtrim_final(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_strtrim_start);
-	RUN_TEST(test_ft_strtrim_end);
-	RUN_TEST(test_ft_strtrim_both_ends);
-	RUN_TEST(test_ft_strtrim_single);
-	RUN_TEST(test_ft_strtrim_only_trim);
-	RUN_TEST(test_ft_strtrim_empty_string);
-	RUN_TEST(test_ft_strtrim_empty_trim);
-	RUN_TEST(test_ft_strtrim_empty_both);
-	RUN_TEST(test_ft_strtrim_final);
+	RUN_TEST(test_with_start_trim);
+	RUN_TEST(test_with_end_trim);
+	RUN_TEST(test_with_both_ends_trim);
+	RUN_TEST(test_with_single_trim);
+	RUN_TEST(test_with_only_trim);
+	RUN_TEST(test_with_empty_string);
+	RUN_TEST(test_with_empty_trim);
+	RUN_TEST(test_with_empty_both);
+	RUN_TEST(test_with_final_trim);
 	return (UNITY_END());
 }
+

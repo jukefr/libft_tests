@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:57:14 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 19:04:05 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:27:17 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ char	plusI(unsigned int i, char c)
 	return (c + i);
 }
 
-void	test_ft_strmapi_123(void)
+void	test_with_numeric_string(void)
 {
 	char	*res;
 
@@ -37,7 +37,7 @@ void	test_ft_strmapi_123(void)
 	free(res);
 }
 
-void	test_ft_strmapi_empty(void)
+void	test_with_empty_string(void)
 {
 	char	*res;
 
@@ -49,7 +49,8 @@ void	test_ft_strmapi_empty(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_strmapi_123);
-	RUN_TEST(test_ft_strmapi_empty);
+	RUN_TEST(test_with_numeric_string);
+	RUN_TEST(test_with_empty_string);
 	return (UNITY_END());
 }
+

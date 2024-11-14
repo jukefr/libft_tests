@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:56:55 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 19:11:01 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:29:41 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	tearDown(void)
 {
 }
 
-void	test_ft_itoa_int_max(void)
+void	test_with_int_max(void)
 {
 	char	*res;
 
@@ -31,7 +31,8 @@ void	test_ft_itoa_int_max(void)
 	TEST_ASSERT_EQUAL_STRING("2147483647", res);
 	free(res);
 }
-void	test_ft_itoa_int_min(void)
+
+void	test_with_int_min(void)
 {
 	char	*res;
 
@@ -39,7 +40,8 @@ void	test_ft_itoa_int_min(void)
 	TEST_ASSERT_EQUAL_STRING("-2147483648", res);
 	free(res);
 }
-void	test_ft_itoa_0(void)
+
+void	test_with_zero(void)
 {
 	char	*res;
 
@@ -47,7 +49,8 @@ void	test_ft_itoa_0(void)
 	TEST_ASSERT_EQUAL_STRING("0", res);
 	free(res);
 }
-void	test_ft_itoa_minus_1(void)
+
+void	test_with_minus_one(void)
 {
 	char	*res;
 
@@ -55,7 +58,8 @@ void	test_ft_itoa_minus_1(void)
 	TEST_ASSERT_EQUAL_STRING("-1", res);
 	free(res);
 }
-void	test_ft_itoa_1(void)
+
+void	test_with_one(void)
 {
 	char	*res;
 
@@ -63,7 +67,8 @@ void	test_ft_itoa_1(void)
 	TEST_ASSERT_EQUAL_STRING("1", res);
 	free(res);
 }
-void	test_ft_itoa_12345(void)
+
+void	test_with_12345(void)
 {
 	char	*res;
 
@@ -75,11 +80,12 @@ void	test_ft_itoa_12345(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_itoa_int_max);
-	RUN_TEST(test_ft_itoa_int_min);
-	RUN_TEST(test_ft_itoa_0);
-	RUN_TEST(test_ft_itoa_minus_1);
-	RUN_TEST(test_ft_itoa_1);
-	RUN_TEST(test_ft_itoa_12345);
+	RUN_TEST(test_with_int_max);
+	RUN_TEST(test_with_int_min);
+	RUN_TEST(test_with_zero);
+	RUN_TEST(test_with_minus_one);
+	RUN_TEST(test_with_one);
+	RUN_TEST(test_with_12345);
 	return (UNITY_END());
 }
+

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:55:30 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 23:53:49 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:33:20 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	tearDown(void)
 {
 }
 
-void	test_ft_strjoin_simple(void)
+void	test_with_simple_join(void)
 {
 	char	*res;
 
@@ -32,7 +32,7 @@ void	test_ft_strjoin_simple(void)
 	free(res);
 }
 
-void	test_ft_strjoin_empty_first(void)
+void	test_with_empty_first(void)
 {
 	char	*res;
 
@@ -41,7 +41,7 @@ void	test_ft_strjoin_empty_first(void)
 	free(res);
 }
 
-void	test_ft_strjoin_empty_second(void)
+void	test_with_empty_second(void)
 {
 	char	*res;
 
@@ -50,7 +50,7 @@ void	test_ft_strjoin_empty_second(void)
 	free(res);
 }
 
-void	test_ft_strjoin_empty_both(void)
+void	test_with_empty_both(void)
 {
 	char	*res;
 
@@ -62,9 +62,10 @@ void	test_ft_strjoin_empty_both(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_strjoin_simple);
-	RUN_TEST(test_ft_strjoin_empty_first);
-	RUN_TEST(test_ft_strjoin_empty_second);
-	RUN_TEST(test_ft_strjoin_empty_both);
+	RUN_TEST(test_with_simple_join);
+	RUN_TEST(test_with_empty_first);
+	RUN_TEST(test_with_empty_second);
+	RUN_TEST(test_with_empty_both);
 	return (UNITY_END());
 }
+

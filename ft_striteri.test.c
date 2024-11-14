@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:57:35 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 18:22:36 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:26:36 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	plusI(unsigned int i, char *s)
 	*s = *s + i;
 }
 
-void	test_ft_striteri_123(void)
+void	test_with_numeric_string(void)
 {
 	char	res[] = "123";
 
@@ -36,7 +36,7 @@ void	test_ft_striteri_123(void)
 	TEST_ASSERT_EQUAL_STRING("135", res);
 }
 
-void	test_ft_striteri_empty(void)
+void	test_with_empty_string(void)
 {
 	char	res[] = "";
 
@@ -47,7 +47,8 @@ void	test_ft_striteri_empty(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_striteri_123);
-	RUN_TEST(test_ft_striteri_empty);
+	RUN_TEST(test_with_numeric_string);
+	RUN_TEST(test_with_empty_string);
 	return (UNITY_END());
 }
+

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:59:38 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 18:04:38 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 00:23:23 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	tearDown(void)
 {
 }
 
-void	test_ft_putstr_fd_positive(void)
+void	test_with_positive_number(void)
 {
 	int		fd;
 	char	expected_buffer[] = "123";
@@ -45,7 +45,7 @@ void	test_ft_putstr_fd_positive(void)
 	free(testing_buffer);
 }
 
-void	test_ft_putstr_fd_negative(void)
+void	test_with_negative_number(void)
 {
 	int		fd;
 	char	expected_buffer[] = "-12";
@@ -64,7 +64,7 @@ void	test_ft_putstr_fd_negative(void)
 	free(testing_buffer);
 }
 
-void	test_ft_putstr_fd_zero(void)
+void	test_with_zero(void)
 {
 	int		fd;
 	char	expected_buffer[] = "0";
@@ -83,7 +83,7 @@ void	test_ft_putstr_fd_zero(void)
 	free(testing_buffer);
 }
 
-void	test_ft_putstr_fd_int_min(void)
+void	test_with_min_int(void)
 {
 	int		fd;
 	char	expected_buffer[] = "-2147483648";
@@ -102,8 +102,7 @@ void	test_ft_putstr_fd_int_min(void)
 	free(testing_buffer);
 }
 
-
-void	test_ft_putstr_fd_int_max(void)
+void	test_with_max_int(void)
 {
 	int		fd;
 	char	expected_buffer[] = "2147483647";
@@ -125,10 +124,12 @@ void	test_ft_putstr_fd_int_max(void)
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_ft_putstr_fd_positive);
-	RUN_TEST(test_ft_putstr_fd_negative);
-	RUN_TEST(test_ft_putstr_fd_zero);
-	RUN_TEST(test_ft_putstr_fd_int_min);
-	RUN_TEST(test_ft_putstr_fd_int_max);
+	RUN_TEST(test_with_positive_number);
+	RUN_TEST(test_with_negative_number);
+	RUN_TEST(test_with_zero);
+	RUN_TEST(test_with_min_int);
+	RUN_TEST(test_with_max_int);
 	return (UNITY_END());
 }
+
+
