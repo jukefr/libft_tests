@@ -57,4 +57,3 @@ int	main(void)
 	RUN_TEST(test_non_alnum_null);
 	return (UNITY_END());
 }
-

@@ -24,36 +24,41 @@ void	tearDown(void)
 {
 }
 
-void test_find_last_occurrence_of_character_o(void)
+void	test_find_last_occurrence_of_character_o(void)
 {
-    char *s_test = "hello worlde";
-    
-    // Test: Find last occurrence of 'o'
-    TEST_ASSERT_EQUAL(strrchr(s_test, 'o'), ft_strrchr(s_test, 'o'));
+	char	*s_test;
+
+	s_test = "hello worlde";
+	// Test: Find last occurrence of 'o'
+	TEST_ASSERT_EQUAL(strrchr(s_test, 'o'), ft_strrchr(s_test, 'o'));
 }
 
-void test_find_last_occurrence_of_character_x(void)
+void	test_find_last_occurrence_of_character_x(void)
 {
-    char *s_test = "hello worlde";
-    
-    // Test: Character 'x' not found
-    TEST_ASSERT_EQUAL(strrchr(s_test, 'x'), ft_strrchr(s_test, 'x'));
+	char	*s_test;
+
+	s_test = "hello worlde";
+	// Test: Character 'x' not found
+	TEST_ASSERT_EQUAL(strrchr(s_test, 'x'), ft_strrchr(s_test, 'x'));
 }
 
-void test_find_last_occurrence_of_null_terminator(void)
+void	test_find_last_occurrence_of_null_terminator(void)
 {
-    char *s_test = "hello worlde";
-    
-    // Test: Find last occurrence of null-terminator
-    TEST_ASSERT_EQUAL(strrchr(s_test, '\0'), ft_strrchr(s_test, '\0'));
+	char	*s_test;
+
+	s_test = "hello worlde";
+	// Test: Find last occurrence of null-terminator
+	TEST_ASSERT_EQUAL(strrchr(s_test, '\0'), ft_strrchr(s_test, '\0'));
 }
 
-void test_find_last_occurrence_with_offset_character(void)
+void	test_find_last_occurrence_with_offset_character(void)
 {
-    char *s_test = "hello worlde";
-    
-    // Test: Character 'e' + 256 (doesn't exist in the string)
-    TEST_ASSERT_EQUAL(strrchr(s_test, 'e' + 256), ft_strrchr(s_test, 'e' + 256));
+	char	*s_test;
+
+	s_test = "hello worlde";
+	// Test: Character 'e' + 256 (doesn't exist in the string)
+	TEST_ASSERT_EQUAL(strrchr(s_test, 'e' + 256), ft_strrchr(s_test, 'e'
+			+ 256));
 }
 
 int	main(void)
@@ -65,4 +70,3 @@ int	main(void)
 	RUN_TEST(test_find_last_occurrence_with_offset_character);
 	return (UNITY_END());
 }
-

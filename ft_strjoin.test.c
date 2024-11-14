@@ -68,4 +68,3 @@ int	main(void)
 	RUN_TEST(test_with_empty_both);
 	return (UNITY_END());
 }
-

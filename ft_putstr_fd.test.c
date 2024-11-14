@@ -50,4 +50,3 @@ int	main(void)
 	RUN_TEST(test_without_newline);
 	return (UNITY_END());
 }
-

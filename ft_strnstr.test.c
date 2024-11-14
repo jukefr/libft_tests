@@ -87,7 +87,8 @@ void	test_with_negative_size(void)
 
 void	test_with_start_of_string(void)
 {
-	TEST_ASSERT_EQUAL(strnstr(testing_string, "hello", 5), ft_strnstr(testing_string, "hello", 5));
+	TEST_ASSERT_EQUAL(strnstr(testing_string, "hello", 5),
+		ft_strnstr(testing_string, "hello", 5));
 }
 
 int	main(void)
@@ -105,4 +106,3 @@ int	main(void)
 	RUN_TEST(test_with_start_of_string);
 	return (UNITY_END());
 }
-

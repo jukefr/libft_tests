@@ -79,4 +79,3 @@ int	main(void)
 	RUN_TEST(test_with_difference_greater_than);
 	return (UNITY_END());
 }
-

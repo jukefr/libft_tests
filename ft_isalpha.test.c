@@ -52,4 +52,3 @@ int	main(void)
 	RUN_TEST(test_non_alpha);
 	return (UNITY_END());
 }
-

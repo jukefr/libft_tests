@@ -93,4 +93,3 @@ int	main(void)
 	RUN_TEST(test_with_large_number);
 	return (UNITY_END());
 }
-

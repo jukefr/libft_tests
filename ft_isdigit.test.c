@@ -47,4 +47,3 @@ int	main(void)
 	RUN_TEST(test_non_digit_char);
 	return (UNITY_END());
 }
-

@@ -51,5 +51,3 @@ int	main(void)
 	RUN_TEST(test_with_newline);
 	return (UNITY_END());
 }
-
-

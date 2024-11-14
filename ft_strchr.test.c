@@ -24,36 +24,40 @@ void	tearDown(void)
 {
 }
 
-void test_find_first_occurrence_of_character_e(void)
+void	test_find_first_occurrence_of_character_e(void)
 {
-    char *s_test = "hello worlde";
-    
-    // Test: Find first occurrence of 'e'
-    TEST_ASSERT_EQUAL(strchr(s_test, 'e'), ft_strchr(s_test, 'e'));
+	char	*s_test;
+
+	s_test = "hello worlde";
+	// Test: Find first occurrence of 'e'
+	TEST_ASSERT_EQUAL(strchr(s_test, 'e'), ft_strchr(s_test, 'e'));
 }
 
-void test_find_first_occurrence_of_character_x(void)
+void	test_find_first_occurrence_of_character_x(void)
 {
-    char *s_test = "hello worlde";
-    
-    // Test: Character 'x' not found
-    TEST_ASSERT_EQUAL(strchr(s_test, 'x'), ft_strchr(s_test, 'x'));
+	char	*s_test;
+
+	s_test = "hello worlde";
+	// Test: Character 'x' not found
+	TEST_ASSERT_EQUAL(strchr(s_test, 'x'), ft_strchr(s_test, 'x'));
 }
 
-void test_find_first_occurrence_of_null_terminator(void)
+void	test_find_first_occurrence_of_null_terminator(void)
 {
-    char *s_test = "hello worlde";
-    
-    // Test: Find first occurrence of null-terminator
-    TEST_ASSERT_EQUAL(strchr(s_test, '\0'), ft_strchr(s_test, '\0'));
+	char	*s_test;
+
+	s_test = "hello worlde";
+	// Test: Find first occurrence of null-terminator
+	TEST_ASSERT_EQUAL(strchr(s_test, '\0'), ft_strchr(s_test, '\0'));
 }
 
-void test_find_first_occurrence_with_offset_character(void)
+void	test_find_first_occurrence_with_offset_character(void)
 {
-    char *s_test = "hello worlde";
-    
-    // Test: Character 'o' + 256 (doesn't exist in the string)
-    TEST_ASSERT_EQUAL(strchr(s_test, 'o' + 256), ft_strchr(s_test, 'o' + 256));
+	char	*s_test;
+
+	s_test = "hello worlde";
+	// Test: Character 'o' + 256 (doesn't exist in the string)
+	TEST_ASSERT_EQUAL(strchr(s_test, 'o' + 256), ft_strchr(s_test, 'o' + 256));
 }
 
 int	main(void)
@@ -65,4 +69,3 @@ int	main(void)
 	RUN_TEST(test_find_first_occurrence_with_offset_character);
 	return (UNITY_END());
 }
-

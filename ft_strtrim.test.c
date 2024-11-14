@@ -121,4 +121,3 @@ int	main(void)
 	RUN_TEST(test_with_final_trim);
 	return (UNITY_END());
 }
-

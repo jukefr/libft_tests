@@ -66,7 +66,8 @@ void	test_with_overflow_size(void)
 	reset();
 	expected_area = calloc(SIZE_MAX + 123, sizeof(int));
 	testing_area = ft_calloc(SIZE_MAX + 123, sizeof(int));
-	TEST_ASSERT_EQUAL_MEMORY(expected_area, testing_area, (SIZE_MAX + 123) * sizeof(int));
+	TEST_ASSERT_EQUAL_MEMORY(expected_area, testing_area, (SIZE_MAX + 123)
+		* sizeof(int));
 	free(expected_area);
 	free(testing_area);
 }
@@ -79,4 +80,3 @@ int	main(void)
 	RUN_TEST(test_with_overflow_size);
 	return (UNITY_END());
 }
-

@@ -53,4 +53,3 @@ int	main(void)
 	RUN_TEST(test_with_empty_string);
 	return (UNITY_END());
 }
-

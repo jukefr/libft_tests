@@ -88,4 +88,3 @@ int	main(void)
 	RUN_TEST(test_with_start_out_of_bounds);
 	return (UNITY_END());
 }
-

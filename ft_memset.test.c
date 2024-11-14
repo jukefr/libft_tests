@@ -74,4 +74,3 @@ int	main(void)
 	RUN_TEST(test_value_bigger_than_uint8);
 	return (UNITY_END());
 }
-

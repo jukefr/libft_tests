@@ -70,4 +70,3 @@ int	main(void)
 	RUN_TEST(test_with_last_byte_comparison);
 	return (UNITY_END());
 }
-

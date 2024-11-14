@@ -53,4 +53,3 @@ int	main(void)
 	RUN_TEST(test_numeric_string);
 	return (UNITY_END());
 }
-

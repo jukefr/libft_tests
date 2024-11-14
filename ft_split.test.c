@@ -91,4 +91,3 @@ int	main(void)
 	RUN_TEST(test_with_padding_only);
 	return (UNITY_END());
 }
-

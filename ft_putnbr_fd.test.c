@@ -131,5 +131,3 @@ int	main(void)
 	RUN_TEST(test_with_max_int);
 	return (UNITY_END());
 }
-
-

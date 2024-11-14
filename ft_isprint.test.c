@@ -73,4 +73,3 @@ int	main(void)
 	RUN_TEST(test_del);
 	return (UNITY_END());
 }
-

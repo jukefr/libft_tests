@@ -88,4 +88,3 @@ int	main(void)
 	RUN_TEST(test_with_12345);
 	return (UNITY_END());
 }
-

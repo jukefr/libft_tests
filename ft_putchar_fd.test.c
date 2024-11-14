@@ -51,4 +51,3 @@ int	main(void)
 	RUN_TEST(test_with_single_character);
 	return (UNITY_END());
 }
-

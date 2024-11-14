@@ -39,33 +39,38 @@ void	test_with_not_found(void)
 {
 	reset();
 	memmove(expected_area, testing_string, strlen(testing_string) + 1);
-	TEST_ASSERT_EQUAL(memchr(expected_area, 'c', 20), ft_memchr(expected_area, 'c', 20));
+	TEST_ASSERT_EQUAL(memchr(expected_area, 'c', 20), ft_memchr(expected_area,
+			'c', 20));
 }
 
 void	test_with_found(void)
 {
 	reset();
 	memmove(expected_area, testing_string, strlen(testing_string) + 1);
-	TEST_ASSERT_EQUAL(memchr(expected_area, 'e', 20), ft_memchr(expected_area, 'e', 20));
+	TEST_ASSERT_EQUAL(memchr(expected_area, 'e', 20), ft_memchr(expected_area,
+			'e', 20));
 }
 
 void	test_with_last_byte(void)
 {
 	reset();
 	memmove(expected_area, "hello world        x", 20);
-	TEST_ASSERT_EQUAL(memchr(expected_area, 'x', 20), ft_memchr(expected_area, 'x', 20));
+	TEST_ASSERT_EQUAL(memchr(expected_area, 'x', 20), ft_memchr(expected_area,
+			'x', 20));
 }
 
 void	test_with_size_zero(void)
 {
 	reset();
 	memmove(expected_area, testing_string, strlen(testing_string) + 1);
-	TEST_ASSERT_EQUAL(memchr(expected_area, 'e', 0), ft_memchr(expected_area, 'e', 0));
+	TEST_ASSERT_EQUAL(memchr(expected_area, 'e', 0), ft_memchr(expected_area,
+			'e', 0));
 }
 
 void	test_with_casting(void)
 {
 	char	s[] = {0, 1, 2, 3, 4, 5};
+
 	reset();
 	memmove(expected_area, testing_string, strlen(testing_string) + 1);
 	TEST_ASSERT_EQUAL(memchr(s, 2 + 256, 3), ft_memchr(s, 2 + 256, 3));
@@ -81,4 +86,3 @@ int	main(void)
 	RUN_TEST(test_with_casting);
 	return (UNITY_END());
 }
-

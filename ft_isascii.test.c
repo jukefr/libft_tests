@@ -68,4 +68,3 @@ int	main(void)
 	RUN_TEST(test_non_ascii_char);
 	return (UNITY_END());
 }
-
