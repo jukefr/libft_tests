@@ -19,3 +19,6 @@ $ make
 
 $ make bonus
 ```
+## todo
+
+check how to add back valgrind support (https://developers.redhat.com/articles/2022/03/23/use-valgrind-memcheck-custom-memory-manager#)
