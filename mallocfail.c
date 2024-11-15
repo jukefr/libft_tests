@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/15 05:07:29 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/15 15:38:25 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/15 15:39:42 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,6 @@ void	*malloc(size_t size)
 		malloc_fail_current_count++;
 		if (malloc_fail_current_count > malloc_fail_count)
 		{
-			malloc_fail_count = 0;
-			malloc_fail_current_count = 0;
 			return (NULL);
 		}
 	}
