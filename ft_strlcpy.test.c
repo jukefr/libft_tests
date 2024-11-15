@@ -10,11 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_strlcpy.c"
 #include "../libft.h"
 #include "unity.h"
 #include "unity_internals.h"
-#include <bsd/string.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

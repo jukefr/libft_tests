@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_memmove.c"
 #include "../libft.h"
 #include "unity.h"
 #include "unity_internals.h"

@@ -14,7 +14,11 @@ $ git clone https://codeberg.org/juke/libft_tests.git tests
 
 $ cd tests
 
-# Make to run the tests
+# To run the mandatory tests
 
 $ make
+
+# To run the bonus tests
+
+$ make bonus
 ```

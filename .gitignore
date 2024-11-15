@@ -1,4 +1,5 @@
 libunity.a
+libft.a
 unity.o
 vgcore*
 *.out

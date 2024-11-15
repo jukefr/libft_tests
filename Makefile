@@ -34,17 +34,46 @@ SRCS := \
 	ft_putendl_fd.test.c \
 	ft_putnbr_fd.test.c
 
-all: $(SRCS)
+BONUS := \
+	ft_lstnew_bonus.test.c \
+	ft_lstadd_front_bonus.test.c \
+	ft_lstsize_bonus.test.c \
+	ft_lstlast_bonus.test.c \
+	ft_lstadd_back_bonus.test.c \
+	ft_lstdelone_bonus.test.c \
+	ft_lstclear_bonus.test.c \
+	ft_lstiter_bonus.test.c \
+	ft_lstmap_bonus.test.c
+
+
+all: libft_make $(SRCS)
 
 unity: unity.c
 	@cc -Wall -Wextra -Werror -c -o unity.o unity.c -D UNITY_OUTPUT_COLOR
 	@ar -r -c -s libunity.a unity.o
 
 %.test.c: unity
-	@cc -Wall -Wextra -Werror $@ -g3 -L. -lunity -lbsd -o $(@:.test.c=).out
+	@cc -Wall -Wextra -Werror $@ -g3 -L. -lunity -lbsd -lft -o $(@:.test.c=).out
 	@valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
 	@rm -f $(@:.test.c=.out)
 	@rm -f testing
+
+%_bonus.test.c: unity
+
+	@cc -Wall -Wextra -Werror $@ -g3 -L. -lunity -lbsd -lft -o $(@:.test.c=).out
+	@valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
+	@rm -f $(@:.test.c=.out)
+	@rm -f testing
+
+libft_make:
+	@make -C ../
+	@cp ../libft.a .
+
+libft_make_bonus:
+	@make -C ../ bonus
+	@cp ../libft.a .
+
+bonus: libft_make_bonus $(BONUS)
 
 clean:
 	@rm -f unity.o
@@ -54,4 +83,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all unity clean fclean re
+.PHONY: all unity clean fclean re libft_make
