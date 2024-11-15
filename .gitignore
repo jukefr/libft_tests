@@ -1,5 +1,6 @@
 libunity.a
 libft.a
+mallocfail.o
 unity.o
 vgcore*
 *.out

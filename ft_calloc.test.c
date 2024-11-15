@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../libft.h"
+#include "mallocfail.h"
 #include "unity.h"
 #include "unity_internals.h"
 #include <stdlib.h>
@@ -71,11 +72,23 @@ void	test_with_overflow_size(void)
 	free(testing_area);
 }
 
+void	test_with_malloc_fail(void)
+{
+	void	*testing_area;
+
+	reset();
+	enable_malloc_fail();
+	testing_area = ft_calloc(123, sizeof(int));
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(testing_area);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
 	RUN_TEST(test_with_normal_size);
 	RUN_TEST(test_with_zero_size);
 	RUN_TEST(test_with_overflow_size);
+	RUN_TEST(test_with_malloc_fail);
 	return (UNITY_END());
 }
