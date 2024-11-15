@@ -50,10 +50,10 @@ all: libft_make $(SRCS)
 
 bonus: libft_make_bonus $(BONUS)
 
-unity: unity.c
+unity: unity.c unity.h unity_internals.h
 	@cc -Wall -Wextra -Werror -c -o unity.o unity.c -D UNITY_OUTPUT_COLOR
 
-mallocfail: mallocfail.c
+mallocfail: mallocfail.c mallocfail.h
 	@cc -Wall -Wextra -Werror -fPIC -c -o mallocfail.o mallocfail.c
 
 %.test.c: mallocfail unity

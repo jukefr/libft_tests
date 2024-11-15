@@ -92,6 +92,17 @@ void	test_with_malloc_fail(void)
 	TEST_ASSERT_NULL(testing_area);
 }
 
+void	test_with_malloc_fail_third(void)
+{
+	char	**testing_area;
+
+	enable_malloc_fail();
+	count_malloc_fail(2);
+	testing_area = ft_split("a b c", ' ');
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(testing_area);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
@@ -101,5 +112,6 @@ int	main(void)
 	RUN_TEST(test_with_padding_end);
 	RUN_TEST(test_with_padding_only);
 	RUN_TEST(test_with_malloc_fail);
+	RUN_TEST(test_with_malloc_fail_third);
 	return (UNITY_END());
 }
