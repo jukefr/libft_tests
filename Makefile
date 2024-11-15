@@ -67,10 +67,12 @@ unity: unity.c
 
 libft_make:
 	@make -C ../
+	@make -C ../ clean
 	@cp ../libft.a .
 
 libft_make_bonus:
 	@make -C ../ bonus
+	@make -C ../ clean
 	@cp ../libft.a .
 
 bonus: libft_make_bonus $(BONUS)
@@ -83,4 +85,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all unity clean fclean re libft_make
+.PHONY: all unity clean fclean re libft_make libft_make_bonus
