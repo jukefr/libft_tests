@@ -11,13 +11,12 @@
 /* ************************************************************************** */
 
 #include "../libft.h"
+#include "mallocfail.h"
 #include "unity.h"
 #include "unity_internals.h"
 #include <stdlib.h>
-#include <strings.h>
 
 char	*expected_string = "hello world";
-char	*testing_string;
 
 void	setUp(void)
 {
@@ -25,7 +24,6 @@ void	setUp(void)
 
 void	reset(void)
 {
-	free(testing_string);
 }
 
 void	tearDown(void)
@@ -51,10 +49,21 @@ void	test_with_empty_string(void)
 	free(testing_string);
 }
 
+void	test_malloc_fail(void)
+{
+	char	*testing_string;
+
+	enable_malloc_fail();
+	testing_string = ft_strdup("test");
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(testing_string);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
 	RUN_TEST(test_with_normal_string);
 	RUN_TEST(test_with_empty_string);
+	RUN_TEST(test_malloc_fail);
 	return (UNITY_END());
 }

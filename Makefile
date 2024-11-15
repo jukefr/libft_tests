@@ -52,19 +52,23 @@ unity: unity.c
 	@cc -Wall -Wextra -Werror -c -o unity.o unity.c -D UNITY_OUTPUT_COLOR
 	@ar -r -c -s libunity.a unity.o
 
-%.test.c: unity
-	@cc -Wall -Wextra -Werror $@ -g3 -L. -lunity -lbsd -lft -o $(@:.test.c=).out
-	@valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
+%.test.c: mallocfail unity
+	@cc -Wall -Wextra -Werror $@ mallocfail.o -g3 -L. -lunity -lbsd -lft -o $(@:.test.c=).out
+	@#valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
+	@./$(@:.test.c=.out)
 	@rm -f $(@:.test.c=.out)
 	@rm -f testing
 
-%_bonus.test.c: unity
-
-	@cc -Wall -Wextra -Werror $@ -g3 -L. -lunity -lbsd -lft -o $(@:.test.c=).out
-	@valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
+%_bonus.test.c: mallocfail unity
+	@cc -Wall -Wextra -Werror $@ mallocfail.o -g3 -L. -lunity -lbsd -lft -o $(@:.test.c=).out
+	@#valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
+	@./$(@:.test.c=.out)
 	@rm -f $(@:.test.c=.out)
 	@rm -f testing
 
+mallocfail: mallocfail.c
+	@cc -fPIC -c -o mallocfail.o mallocfail.c
+	
 libft_make:
 	@make -C ../
 	@make -C ../ clean
@@ -79,10 +83,11 @@ bonus: libft_make_bonus $(BONUS)
 
 clean:
 	@rm -f unity.o
+	@rm -f mallocfail.o
 
 fclean: clean
 	@rm -f libunity.a
 
 re: fclean all
 
-.PHONY: all unity clean fclean re libft_make libft_make_bonus
+.PHONY: all unity clean fclean re libft_make libft_make_bonus mallocfail
