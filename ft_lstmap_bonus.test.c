@@ -31,7 +31,8 @@ void	*increment_content(void *content)
 {
 	int	*value;
 
-	value = (int *)content;
+	value = malloc(sizeof(int));
+	*value = *(int *)content;
 	(*value)++;
 	return (value);
 }
@@ -39,11 +40,6 @@ void	*increment_content(void *content)
 void	del_content(void *content)
 {
 	free(content);
-}
-
-void	del_mapped(void *content)
-{
-	content = content;
 }
 
 void	test_map_empty_list(void)
@@ -64,7 +60,7 @@ void	test_map_single_node_list(void)
 	TEST_ASSERT_EQUAL_INT(43, *(int *)result->content);
 	TEST_ASSERT_NULL(result->next);
 	ft_lstclear(&list_head, del_content);
-	ft_lstclear(&result, del_mapped);
+	ft_lstclear(&result, del_content);
 }
 
 void	test_map_multiple_node_list(void)
@@ -85,7 +81,7 @@ void	test_map_multiple_node_list(void)
 	TEST_ASSERT_EQUAL_INT(85, *(int *)result->next->content);
 	TEST_ASSERT_NULL(result->next->next);
 	ft_lstclear(&list_head, del_content);
-	ft_lstclear(&result, del_mapped);
+	ft_lstclear(&result, del_content);
 }
 
 void	test_map_with_null_list(void)
@@ -108,7 +104,7 @@ void	test_map_with_null_function(void)
 	result = ft_lstmap(list_head, NULL, del_content);
 	TEST_ASSERT_NULL(result);
 	ft_lstclear(&list_head, del_content);
-	ft_lstclear(&result, del_mapped);
+	ft_lstclear(&result, del_content);
 }
 
 int	main(void)
