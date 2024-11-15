@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "../libft.h"
+#include "mallocfail.h"
 #include "unity.h"
 #include "unity_internals.h"
 #include <stdlib.h>
@@ -42,13 +43,13 @@ void	del_content(void *content)
 	free(content);
 }
 
-void	test_map_empty_list(void)
+void	test_empty_list(void)
 {
 	result = ft_lstmap(list_head, increment_content, del_content);
 	TEST_ASSERT_NULL(result);
 }
 
-void	test_map_single_node_list(void)
+void	test_single_node_list(void)
 {
 	int	*content;
 
@@ -63,7 +64,7 @@ void	test_map_single_node_list(void)
 	ft_lstclear(&result, del_content);
 }
 
-void	test_map_multiple_node_list(void)
+void	test_multiple_node_list(void)
 {
 	int	*content1;
 	int	*content2;
@@ -84,13 +85,13 @@ void	test_map_multiple_node_list(void)
 	ft_lstclear(&result, del_content);
 }
 
-void	test_map_with_null_list(void)
+void	test_with_null_list(void)
 {
 	result = ft_lstmap(NULL, increment_content, del_content);
 	TEST_ASSERT_NULL(result);
 }
 
-void	test_map_with_null_function(void)
+void	test_with_null_function(void)
 {
 	int	*content1;
 	int	*content2;
@@ -107,13 +108,32 @@ void	test_map_with_null_function(void)
 	ft_lstclear(&result, del_content);
 }
 
+void	test_with_malloc_fail(void)
+{
+	int	*content1;
+	int	*content2;
+
+	content1 = malloc(sizeof(int));
+	content2 = malloc(sizeof(int));
+	*content1 = 42;
+	*content2 = 84;
+	list_head = ft_lstnew(content1);
+	list_head->next = ft_lstnew(content2);
+	enable_malloc_fail();
+	result = ft_lstmap(list_head, increment_content, del_content);
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(result);
+	ft_lstclear(&list_head, del_content);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
-	RUN_TEST(test_map_empty_list);
-	RUN_TEST(test_map_single_node_list);
-	RUN_TEST(test_map_multiple_node_list);
-	RUN_TEST(test_map_with_null_list);
-	RUN_TEST(test_map_with_null_function);
+	RUN_TEST(test_empty_list);
+	RUN_TEST(test_single_node_list);
+	RUN_TEST(test_multiple_node_list);
+	RUN_TEST(test_with_null_list);
+	RUN_TEST(test_with_null_function);
+	//	RUN_TEST(test_with_malloc_fail);
 	return (UNITY_END());
 }

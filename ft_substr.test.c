@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../libft.h"
+#include "mallocfail.h"
 #include "unity.h"
 #include "unity_internals.h"
 #include <stdlib.h>
@@ -77,6 +78,16 @@ void	test_with_start_out_of_bounds(void)
 	free(res);
 }
 
+void	test_with_malloc_fail(void)
+{
+	char	*res;
+
+	enable_malloc_fail();
+	res = ft_substr("hello world", 2, 4);
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(res);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
@@ -86,5 +97,6 @@ int	main(void)
 	RUN_TEST(test_with_zero_size);
 	RUN_TEST(test_with_zero_size_from_middle);
 	RUN_TEST(test_with_start_out_of_bounds);
+	RUN_TEST(test_with_malloc_fail);
 	return (UNITY_END());
 }

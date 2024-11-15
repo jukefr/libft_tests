@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../libft.h"
+#include "mallocfail.h"
 #include "unity.h"
 #include "unity_internals.h"
 #include <stdlib.h>
@@ -46,10 +47,21 @@ void	test_with_empty_string(void)
 	free(res);
 }
 
+void	test_with_malloc_fail(void)
+{
+	char	*res;
+
+	enable_malloc_fail();
+	res = ft_strmapi("123", plusI);
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(res);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
 	RUN_TEST(test_with_numeric_string);
 	RUN_TEST(test_with_empty_string);
+	RUN_TEST(test_with_malloc_fail);
 	return (UNITY_END());
 }

@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../libft.h"
+#include "mallocfail.h"
 #include "unity.h"
 #include "unity_internals.h"
 #include <stdlib.h>
@@ -107,6 +108,16 @@ void	test_with_final_trim(void)
 	free(res);
 }
 
+void	test_with_malloc_fail(void)
+{
+	char	*res;
+
+	enable_malloc_fail();
+	res = ft_strtrim("axxxxa", "a");
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(res);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
@@ -119,5 +130,6 @@ int	main(void)
 	RUN_TEST(test_with_empty_trim);
 	RUN_TEST(test_with_empty_both);
 	RUN_TEST(test_with_final_trim);
+	RUN_TEST(test_with_malloc_fail);
 	return (UNITY_END());
 }

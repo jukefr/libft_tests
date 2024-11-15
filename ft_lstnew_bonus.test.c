@@ -11,10 +11,10 @@
 /* ************************************************************************** */
 
 #include "../libft.h"
+#include "mallocfail.h"
 #include "unity.h"
 #include "unity_internals.h"
 #include <stdlib.h>
-#include <string.h>
 
 t_list	*result_node;
 
@@ -55,11 +55,20 @@ void	test_node_memory_allocation_fails(void)
 	TEST_ASSERT_NOT_NULL(result_node);
 }
 
+void	test_with_malloc_fail(void)
+{
+	enable_malloc_fail();
+	result_node = ft_lstnew("123");
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(result_node);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
 	RUN_TEST(test_create_node_with_content);
 	RUN_TEST(test_create_node_with_null_content);
 	RUN_TEST(test_node_memory_allocation_fails);
+	RUN_TEST(test_with_malloc_fail);
 	return (UNITY_END());
 }

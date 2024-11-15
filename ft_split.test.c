@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../libft.h"
+#include "mallocfail.h"
 #include "unity.h"
 #include "unity_internals.h"
 #include <stdlib.h>
@@ -81,6 +82,16 @@ void	test_with_padding_only(void)
 	free(testing_area);
 }
 
+void	test_with_malloc_fail(void)
+{
+	char	**testing_area;
+
+	enable_malloc_fail();
+	testing_area = ft_split("a b c", ' ');
+	disable_malloc_fail();
+	TEST_ASSERT_NULL(testing_area);
+}
+
 int	main(void)
 {
 	UNITY_BEGIN();
@@ -89,5 +100,6 @@ int	main(void)
 	RUN_TEST(test_with_padding_start);
 	RUN_TEST(test_with_padding_end);
 	RUN_TEST(test_with_padding_only);
+	RUN_TEST(test_with_malloc_fail);
 	return (UNITY_END());
 }

@@ -49,7 +49,7 @@ void	test_with_empty_string(void)
 	free(testing_string);
 }
 
-void	test_malloc_fail(void)
+void	test_with_malloc_fail(void)
 {
 	char	*testing_string;
 
@@ -64,6 +64,6 @@ int	main(void)
 	UNITY_BEGIN();
 	RUN_TEST(test_with_normal_string);
 	RUN_TEST(test_with_empty_string);
-	RUN_TEST(test_malloc_fail);
+	RUN_TEST(test_with_malloc_fail);
 	return (UNITY_END());
 }
