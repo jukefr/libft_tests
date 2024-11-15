@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/15 05:07:29 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/15 15:39:42 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/15 15:48:36 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,24 +43,15 @@ void	*malloc(size_t size)
 	{
 		real_malloc = (void *(*)(size_t))dlsym(RTLD_NEXT, "malloc");
 		if (!real_malloc)
-		{
 			exit(1);
-		}
 	}
-
 	if (malloc_fail)
-	{
 		return (NULL);
-	}
-
 	if (malloc_fail_count > 0)
 	{
 		malloc_fail_current_count++;
 		if (malloc_fail_current_count > malloc_fail_count)
-		{
 			return (NULL);
-		}
 	}
-
 	return (real_malloc(size));
 }
