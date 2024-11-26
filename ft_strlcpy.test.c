@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <bsd/string.h>
 
 void	*testing_area;
 char	*testing_string = "hello world";
