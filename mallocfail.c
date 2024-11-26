@@ -9,9 +9,6 @@
 /*   Updated: 2024/11/15 15:48:36 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#define _GNU_SOURCE
-#define __GNU_SOURCE
-#define __USE_GNU
 #include <dlfcn.h>
 #include <stdlib.h>
 
